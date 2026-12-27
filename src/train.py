@@ -1,6 +1,6 @@
 from pathlib import Path
+
 import joblib
-import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.metrics import (
@@ -15,7 +15,6 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from xgboost import XGBClassifier
 
 from config import (
-    BINARY_TARGET_COL,
     CATEGORICAL_COLS,
     DATA_SAMPLE_PARQUET,
     MODEL_DIR,

@@ -5,10 +5,9 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.model_selection import GroupShuffleSplit, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
-from xgboost import XGBClassifier
-
 from src.config import DATA_SAMPLE_PARQUET, RANDOM_STATE, TARGET_COL
 from src.features import add_basic_features, normalize_target
+from xgboost import XGBClassifier
 
 df = pd.read_parquet(DATA_SAMPLE_PARQUET)
 y = normalize_target(df, TARGET_COL).to_numpy()

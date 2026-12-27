@@ -1,4 +1,5 @@
 from pathlib import Path
+
 import duckdb
 
 sample_path = Path("data/processed/samples/botnet_dev_250k.parquet")

@@ -1,4 +1,5 @@
 from pathlib import Path
+
 import duckdb
 
 raw_csv = Path("data/raw/botnet_df.csv")
