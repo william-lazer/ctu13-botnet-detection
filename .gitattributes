@@ -1,0 +1,27 @@
+# Default: auto-detect text and normalize to LF on commit
+* text=auto eol=lf
+
+# Explicit text formats
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.toml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.sql text eol=lf
+*.sh text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Keep Windows scripts as CRLF if ever added
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+
+# Binary artifacts (defensive guards)
+*.parquet binary
+*.joblib binary
+*.pkl binary
+*.csv binary
+*.png binary
+*.jpg binary
