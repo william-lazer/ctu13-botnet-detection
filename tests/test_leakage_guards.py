@@ -1,21 +1,8 @@
 import numpy as np
 import pandas as pd
 import pytest
-from sklearn.metrics import average_precision_score
 from sklearn.model_selection import GroupShuffleSplit
-
-
-def assert_host_disjoint(train_hosts, test_hosts) -> None:
-    overlap = set(train_hosts).intersection(set(test_hosts))
-    if overlap:
-        raise AssertionError(f"Host leakage detected across split: {sorted(overlap)}")
-
-
-def safe_pr_auc(y_true, y_score) -> float | None:
-    y_arr = np.asarray(y_true)
-    if y_arr.sum() == 0:
-        return None
-    return float(average_precision_score(y_arr, y_score))
+from src.evaluate import assert_host_disjoint, safe_pr_auc
 
 
 def test_group_shuffle_split_keeps_hosts_disjoint():
