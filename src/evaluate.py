@@ -46,18 +46,3 @@ def safe_pr_auc(y_true, y_score) -> float | None:
     if y_arr.sum() == 0:
         return None
     return float(average_precision_score(y_arr, y_score))
-
-
-def assert_host_disjoint(train_hosts, test_hosts) -> None:
-    """Raise AssertionError if any host identifier appears in both splits."""
-    overlap = set(train_hosts).intersection(set(test_hosts))
-    if overlap:
-        raise AssertionError(f"Host leakage detected across split: {sorted(overlap)}")
-
-
-def safe_pr_auc(y_true, y_score) -> float | None:
-    """Compute PR-AUC, returning None when a fold has zero positive labels."""
-    y_arr = np.asarray(y_true)
-    if y_arr.sum() == 0:
-        return None
-    return float(average_precision_score(y_arr, y_score))
