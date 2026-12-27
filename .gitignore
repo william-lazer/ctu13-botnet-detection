@@ -8,3 +8,5 @@ models/
 *.parquet
 *.csv
 .DS_Store
+
+.vscode/
