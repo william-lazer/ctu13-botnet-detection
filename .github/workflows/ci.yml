@@ -55,5 +55,5 @@ jobs:
       - name: Lint with ruff
         run: ruff check src scripts tests
 
-      - name: Run unit tests
-        run: pytest -q
+      - name: Run unit and integration tests
+        run: pytest -q --strict-markers --durations=5
