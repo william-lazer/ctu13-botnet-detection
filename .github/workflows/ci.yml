@@ -45,10 +45,15 @@ jobs:
           echo "All tracked non-Windows text files use LF."
 
       - name: Compile Python sources
-        run: python -m compileall -q src scripts
+        run: python -m compileall -q src scripts tests
 
-      - name: Install and run ruff
+      - name: Install test and lint dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install ruff
-          ruff check src scripts
+          pip install pytest ruff
+
+      - name: Lint with ruff
+        run: ruff check src scripts tests
+
+      - name: Run unit tests
+        run: pytest -q
